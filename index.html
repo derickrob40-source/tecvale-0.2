@@ -53,8 +53,9 @@ section.blk{display:grid;gap:1.25rem}
 .products{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
 @media(min-width:768px){.products{grid-template-columns:repeat(4,1fr)}}
 .prod{background:var(--card);border:1px solid var(--border);border-radius:1rem;overflow:hidden}
-.prod .img{aspect-ratio:4/3;background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--primary) 18%,var(--card)));position:relative}
-.prod .tag{position:absolute;top:.5rem;left:.5rem;background:var(--ink);color:var(--volt);font-size:10px;font-weight:700;border-radius:999px;padding:.1rem .5rem}
+.prod .img{aspect-ratio:4/3;position:relative;background:var(--soft);overflow:hidden}
+.prod .img img{width:100%;height:100%;display:block;object-fit:cover}
+.prod .tag{position:absolute;z-index:1;top:.5rem;left:.5rem;background:var(--ink);color:var(--volt);font-size:10px;font-weight:700;border-radius:999px;padding:.1rem .5rem}
 .prod div.b{padding:.75rem}
 .prod h4{margin:0;font-size:.85rem}
 .prod span{font-size:.75rem;color:var(--muted)}
@@ -143,9 +144,18 @@ a.card-t:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--p
   var cities=[{slug:"cajati",name:"Cajati"},{slug:"jacupiranga",name:"Jacupiranga"},{slug:"pariquera-acu",name:"Pariquera-Açu"},{slug:"registro",name:"Registro"}];
   var c=document.getElementById("cities");
   cities.forEach(function(city){var a=document.createElement("a");a.className="chip";a.href="marketplace.html?cidade="+encodeURIComponent(city.slug);a.textContent=city.name;c.appendChild(a);});
-  var demo=[["Bicicleta aro 29","Cajati · Bom estado"],["Geladeira duplex","Registro · Usado"],["Smartphone","Cajati · Seminovo"],["Sofá 3 lugares","Jacupiranga · Bom estado"],["Notebook","Registro · Seminovo"],["Fogão 4 bocas","Pariquera-Açu · Usado"],["Furadeira","Cajati · Bom estado"],["Mesa de jantar","Registro · Usado"]];
+  var demo=[
+    ["Bicicleta aro 29","Cajati · Bom estado","https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80","bicicleta"],
+    ["Geladeira duplex","Registro · Usado","https://images.unsplash.com/photo-1515442261605-cd4ce40f1d89?auto=format&fit=crop&w=800&q=80","geladeira"],
+    ["Smartphone","Cajati · Seminovo","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80","smartphone"],
+    ["Sofá 3 lugares","Jacupiranga · Bom estado","https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80","sofá"],
+    ["Notebook","Registro · Seminovo","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80","notebook"],
+    ["Fogão 4 bocas","Pariquera-Açu · Usado","https://images.unsplash.com/photo-1556911220-e15b29be8c5d?auto=format&fit=crop&w=800&q=80","fogão"],
+    ["Furadeira","Cajati · Bom estado","https://images.pexels.com/photos/209235/pexels-photo-209235.jpeg?auto=compress&cs=tinysrgb&w=800","furadeira"],
+    ["Mesa de jantar","Registro · Usado","https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=800&q=80","mesa de jantar"]
+  ];
   var p=document.getElementById("products");
-  demo.forEach(function(d){var el=document.createElement("a");el.className="prod";el.href="marketplace.html";el.innerHTML='<div class="img"><span class="tag">Exemplo</span></div><div class="b"><h4></h4><span></span></div>';el.querySelector("h4").textContent=d[0];el.querySelector("span:not(.tag)").textContent=d[1];p.appendChild(el);});
+  demo.forEach(function(d){var el=document.createElement("a");el.className="prod";el.href="marketplace.html";el.innerHTML='<div class="img"><span class="tag">Exemplo</span><img src="'+d[2]+'" alt="'+d[3]+' ilustrativa" loading="lazy"></div><div class="b"><h4></h4><span></span></div>';el.querySelector("h4").textContent=d[0];el.querySelector("span:not(.tag)").textContent=d[1];p.appendChild(el);});
   var recoveryCount=null;if(recoveryCount!==null){document.getElementById("recovery-text").textContent=recoveryCount+(recoveryCount===1?" item disponível":" itens disponíveis")+" para conserto ou reaproveitamento.";}
 </script>
 </body>
